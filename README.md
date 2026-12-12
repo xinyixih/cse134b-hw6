@@ -4,7 +4,7 @@ Live site: https://cse134b-hw6-xinyi.netlify.app/
 
 ## Build and preview
 
-- Node version tested: 22.23.5
+- Node version tested: Node.js v22.23.5 (`node -v`)
 - Install: `npm install`
 - Build: `npm run build`
 - Preview: `npm start`, then open http://localhost:8080/
