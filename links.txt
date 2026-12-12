@@ -1,4 +1,4 @@
 https://github.com/xinyixih/cse134b-hw6
-https://YOUR-SITE.netlify.app/
-https://YOUR-SITE.netlify.app/projects/
-https://YOUR-SITE.netlify.app/projects/
+https://cse134b-hw6-xinyi.netlify.app/
+https://cse134b-hw6-xinyi.netlify.app/projects/
+https://cse134b-hw6-xinyi.netlify.app/projects/

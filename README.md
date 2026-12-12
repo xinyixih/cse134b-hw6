@@ -1,28 +1,24 @@
 # CSE 134B HW6 – Xinyi Hu Portfolio
 
-Live site: https://YOUR-SITE.netlify.app/
+Live site: https://cse134b-hw6-xinyi.netlify.app/
 
 ## Build and preview
 
-- Node version tested: 22.23.5
 - Install: `npm install`
 - Build: `npm run build`
 - Preview: `npm start`, then open http://localhost:8080/
-- Output folder: `_site/`
-
-To host it somewhere else, run `npm run build` and upload the contents of `_site/`, or set the host's build command to `npm run build` and the publish folder to `_site`.
 
 ## Rebuild checks
 
 **Part 1 – shared layout.** Every page uses `src/_includes/layouts/base.njk`, which includes `src/_includes/partials/header.njk` (nav, built from `src/_data/nav.json`) and `src/_includes/partials/footer.njk`. Edit the footer, rebuild, and the change shows on every page, for example:
-- https://YOUR-SITE.netlify.app/
-- https://YOUR-SITE.netlify.app/about/
-- https://YOUR-SITE.netlify.app/resume/
-- https://YOUR-SITE.netlify.app/contact/
+- https://cse134b-hw6-xinyi.netlify.app/
+- https://cse134b-hw6-xinyi.netlify.app/about/
+- https://cse134b-hw6-xinyi.netlify.app/resume/
+- https://cse134b-hw6-xinyi.netlify.app/contact/
 
 **Part 2 – projects collection.** Each project is one Markdown file in `src/projects/`. The index is `src/projects.njk` and every detail page uses `src/_includes/layouts/project.njk`. I started with Immersive Touch and Triton2Go, then added `src/projects/cognitive-wheel.md` and rebuilt. It showed up on the index and got its own page:
-- Index: https://YOUR-SITE.netlify.app/projects/
-- New detail page: https://YOUR-SITE.netlify.app/projects/cognitive-wheel/
+- Index: https://cse134b-hw6-xinyi.netlify.app/projects/
+- New detail page: https://cse134b-hw6-xinyi.netlify.app/projects/cognitive-wheel/
 
 ## Portfolio Walkthrough
 
@@ -30,7 +26,7 @@ To host it somewhere else, run `npm run build` and upload the contents of `_site
 
 My site is mainly for recruiters looking at me for UX or engineering roles. A common thing they want to do is look at my projects and then check my actual code.
 
-From the homepage (https://YOUR-SITE.netlify.app/), they can click Projects in the nav or "Check out more projects!" under Featured Projects. That takes them to https://YOUR-SITE.netlify.app/projects/, where they can read about each project and open one for more details. Below the projects is "Latest code on GitHub", which lists my recent repos. The "Hide course homework repositories" checkbox hides class assignments so my own projects show first.
+From the homepage (https://cse134b-hw6-xinyi.netlify.app/), they can click Projects in the nav or "Check out more projects!" under Featured Projects. That takes them to https://cse134b-hw6-xinyi.netlify.app/projects/, where they can read about each project and open one for more details. Below the projects is "Latest code on GitHub", which lists my recent repos. The "Hide course homework repositories" checkbox hides class assignments so my own projects show first.
 
 I put the component on the Projects page because that's where someone is already looking at my work. After reading about a project, the next thing they'd probably want is to see the code, so it makes sense to have it right there instead of making them go search my GitHub.
 
@@ -40,11 +36,11 @@ When I run the build, Eleventy turns all of these into plain HTML pages in `_sit
 
 ### 2. Testing and failure recovery
 
-I tested this on https://YOUR-SITE.netlify.app/projects/.
+I tested this on https://cse134b-hw6-xinyi.netlify.app/projects/.
 
-When the request worked, the status said "Loading repositories…" for a moment and then "Showing 5 recently updated repositories." with the list below it. TODO: check this on the deployed site.
+When the request worked, the status said "Loading repositories…" for a moment and then "Showing 5 recently updated repositories." with the list below it.
 
-To test a failure, I set the Network tab in DevTools to Offline and ran `document.querySelector('github-repos').loadRepos()` in the console. The status changed to "Couldn't load repositories from GitHub. Check your connection and press Try again." and a Try again button showed up. The rest of the page still worked.
+To test a failure, I set the Network tab in DevTools to Offline and ran `document.querySelector('github-repos').loadRepos()` in the console. The status changed to "Couldn't load repositories from GitHub. Check your connection and press Try again." and a Try again button showed up. The repos that had already loaded stayed on the page, and the rest of the page still worked.
 
 Then I set the network back to normal, tabbed to Try again and pressed Enter. The repos loaded again without reloading the page.
 

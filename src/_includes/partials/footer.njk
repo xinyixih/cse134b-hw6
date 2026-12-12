@@ -1,3 +1,7 @@
 <footer>
+    {%- if page.url == "/experiments/" %}
+    <p>&copy; 2026 Xinyi Hu. Built with Eleventy. <a href="/">Back to home</a></p>
+    {%- else %}
     <p>&copy; 2026 Xinyi Hu. Built with Eleventy. <a href="/experiments/">Experiments</a></p>
+    {%- endif %}
 </footer>
