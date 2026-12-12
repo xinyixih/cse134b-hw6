@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+title: Project explorer
+description: "Find Xinyi's projects by topic."
+permalink: /explorer/
+scripts:
+  - /js/explorer.js
+---
+<p><a href="/projects/">&larr; All projects</a></p>
+<h1>Project explorer</h1>
+<p>Pick a topic to see the projects that match.</p>
+
+<noscript>
+    <p>The explorer needs JavaScript. You can still <a href="/projects/">browse all projects</a>.</p>
+</noscript>
+
+<form id="explorer-form" hidden>
+    <label for="topic">Topic</label>
+    <select id="topic" name="topic">
+        <option value="All">All topics</option>
+        <option value="UX">UX</option>
+        <option value="AI">AI</option>
+        <option value="XR">XR</option>
+        <option value="Hardware">Hardware</option>
+        <option value="Research">Research</option>
+        <option value="Mobile">Mobile</option>
+        <option value="Games">Games</option>
+    </select>
+    <button type="submit">Show projects</button>
+</form>
+
+<p id="explorer-status" role="status"></p>
+<button type="button" id="explorer-retry" hidden>Try again</button>
+
+<section id="results-view" aria-labelledby="results-heading" hidden>
+    <h2 id="results-heading">Results</h2>
+    <ul id="results-list"></ul>
+</section>
+
+<section id="detail-view" aria-labelledby="detail-heading" hidden>
+    <h2 id="detail-heading"></h2>
+    <p id="detail-summary"></p>
+    <p id="detail-topics"></p>
+    <p><a id="detail-link" href="/projects/">Read the full project page</a></p>
+    <p><a id="detail-back" href="/explorer/">&larr; Back to results</a></p>
+</section>

@@ -5,6 +5,9 @@ order: 2
 image: /assets/images/triton2go-ph.jpg
 imageAlt: Redesign of the campus meal-ordering app Triton2Go
 role: UX designer
+topics:
+  - UX
+  - Mobile
 tools:
   - User Testing
   - Vibe-coding

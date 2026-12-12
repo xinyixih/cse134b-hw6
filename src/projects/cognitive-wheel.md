@@ -5,6 +5,10 @@ order: 3
 image: /assets/images/cognitive-wheel-ph.jpg
 imageAlt: CognitiveWheel, an ADHD-friendly AI desktop agent with a tangible device
 role: Designer and developer (in progress)
+topics:
+  - AI
+  - Hardware
+  - UX
 tools:
   - Tangible Device
   - AI Agent

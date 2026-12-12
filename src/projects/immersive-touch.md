@@ -5,6 +5,10 @@ order: 1
 image: /assets/images/immersive-touch-ph.jpg
 imageAlt: Immersive Touch wearable rehabilitation device
 role: Researcher, XR Lab
+topics:
+  - XR
+  - Hardware
+  - Research
 tools:
   - Wearables
   - Soft pneumatics

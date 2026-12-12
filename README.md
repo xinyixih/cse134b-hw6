@@ -4,9 +4,11 @@ Live site: https://cse134b-hw6-xinyi.netlify.app/
 
 ## Build and preview
 
+- Node version tested: 22.23.5
 - Install: `npm install`
 - Build: `npm run build`
 - Preview: `npm start`, then open http://localhost:8080/
+- Output folder: `_site/`
 
 ## Rebuild checks
 
@@ -87,3 +89,16 @@ I shared the `render()` method from `src/js/github-repos.js` (lines 60–100).
 **Adopt, revise, or reject, and why:** Revise. I'd add the separate method, but write it with a simple loop like the rest of my code instead of `.filter().slice()`. Then the status can just use the list's length, and I can drop `count`.
 
 **What I would test first:** That it still shows 6 repos, the checkbox still hides and shows the `cse134...` repos, the status number matches the list, and `handrail` (no language) still shows its date.
+
+## Extra credit – Project explorer
+
+Live: https://cse134b-hw6-xinyi.netlify.app/explorer/ (also linked from the Projects page)
+
+Visitors pick a topic and see the projects that match, then open one for a short detail view. Each view has its own URL, like https://cse134b-hw6-xinyi.netlify.app/explorer/?topic=Hardware&project=cognitive-wheel, so it can be shared, refreshed, or reached with Back and Forward. The project list comes from `/projects.json`, which Eleventy builds from the same Markdown files as the Projects page (`src/projects-data.njk`).
+
+- **Submit handler:** `src/js/explorer.js`, line 127. It calls `event.preventDefault()` and then `searchTopic()`.
+- **Request:** lines 24–28. It sends a `POST` to `https://api.oq-134b.site/validate-inputs` with the header `Content-Type: application/json` and the body `JSON.stringify({ inputs: { topic: topic } })`.
+- **Response:** line 31 checks `response.ok`, and if it's not OK, it shows the error and a Try again button. Line 35 takes `data.inputs.topic` from the response, and `showResults()` (line 49) uses that value to build the list. If nothing matches (for example "Games"), it says so.
+- **Views and history:** `history.pushState` changes the URL when the visitor searches or opens a project, and the `popstate` listener on line 140 re-shows the right view on Back and Forward. When the page loads with a URL like `?topic=UX`, it reads the topic, sends it again and shows the results, with the dropdown set back to that topic.
+
+Without `preventDefault()`, the browser would do a normal form submit. The form has no `action` or `method`, so it would reload the page as a GET to `/explorer/?topic=UX`. The `fetch` I started would get cut off by the reload. My code would then read `?topic=UX` from the new URL and search again, so it would still show results, but only after a full page reload, which is what the SPA is supposed to avoid.
