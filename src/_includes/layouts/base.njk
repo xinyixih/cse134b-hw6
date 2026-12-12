@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ description }}">
+    <title>{{ title }}</title>
+    <link rel="icon" href="/assets/images/icon-ph.webp">
+    <!-- No defer: applies the saved theme before the page is drawn -->
+    <script src="/js/theme.js"></script>
+    {%- for script in scripts %}
+    <script src="{{ script }}" defer></script>
+    {%- endfor %}
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    {% include "partials/header.njk" %}
+
+    <main>
+{{ content | safe }}
+    </main>
+
+    {% include "partials/footer.njk" %}
+</body>
+</html>

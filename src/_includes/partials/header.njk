@@ -1,0 +1,14 @@
+<header>
+    <p><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Xinyi Hu</a></p>
+
+    <nav aria-label="Main">
+        <ul>
+            {%- for item in nav %}
+            <li><a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            {%- endfor %}
+        </ul>
+    </nav>
+
+    <!-- Theme switch: hidden until js/theme.js makes it work -->
+    <button type="button" id="theme-toggle" hidden>Switch to light theme</button>
+</header>

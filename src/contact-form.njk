@@ -1,0 +1,60 @@
+---
+layout: layouts/base.njk
+title: "Contact form | Xinyi Hu"
+description: "Contact form for Xinyi with JavaScript-enhanced feedback."
+permalink: /contact/form/
+scripts:
+  - /js/form.js
+---
+<section aria-labelledby="form-heading">
+    <h1 id="form-heading">Contact Form</h1>
+    <p class="form-instructions">
+        Fields marked <strong>(required)</strong> must be filled in before the form can be sent.
+        Names can be 1 to 100 characters and may include any letters, spaces, apostrophes or hyphens.
+        Comments need at least 10 characters, so there is enough to reply to, and can be up to 1,000.
+    </p>
+
+    <form id="contact-form" action="https://httpbin.org/post" method="post">
+        <div class="field">
+            <label for="name">Name (required)</label>
+            <p class="hint" id="name-hint">1 to 100 characters.</p>
+            <input type="text" id="name" name="name" autocomplete="name"
+                   required minlength="1" maxlength="100" aria-describedby="name-hint">
+        </div>
+
+        <div class="field">
+            <label for="email">Email (required)</label>
+            <p class="hint" id="email-hint">For example, name@example.com.</p>
+            <input type="email" id="email" name="email" autocomplete="email"
+                   required aria-describedby="email-hint">
+        </div>
+
+        <div class="field">
+            <label for="comments">Comments (required)</label>
+            <p class="hint" id="comments-hint">10 to 1,000 characters.</p>
+            <textarea id="comments" name="comments" rows="6"
+                      required minlength="10" maxlength="1000" aria-describedby="comments-hint"></textarea>
+        </div>
+
+        <!-- Demonstrates submitting a hidden value; not real bot detection -->
+        <input type="hidden" name="possible_bot" value="true">
+        <!-- Filled by form.js with JSON.stringify(form_errors) right before a successful submit -->
+        <input type="hidden" name="form-errors" id="form-errors" value="[]">
+
+        <!-- Message areas: hidden without JS because they would be empty or misleading -->
+        <div class="form-messages" id="form-messages" hidden>
+            <section class="message-area" id="error-area" aria-labelledby="error-area-heading">
+                <h3 id="error-area-heading">Errors</h3>
+                <ul id="error-list" aria-live="polite"></ul>
+            </section>
+
+            <section class="message-area" id="comments-info" aria-labelledby="info-area-heading">
+                <h3 id="info-area-heading">Info</h3>
+                <p id="char-count">1000 characters remaining.</p>
+                <p id="char-status" aria-live="polite"></p>
+            </section>
+        </div>
+
+        <button type="submit">Send message</button>
+    </form>
+</section>
