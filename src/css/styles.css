@@ -470,9 +470,48 @@ fun-facts {
 fun-facts button {
     margin: 0 var(--space-sm) var(--space-sm) 0;
 }
-/* Skill/tool pills (moved here from inline <style> blocks on About and Projects) */
 tech-tag {
     display: inline-block;
     border: 1px solid;
     padding: 0.1em 0.6em;
+}
+
+iframe {
+    width: 100%;
+    max-width: 836px;
+    height: auto;
+    aspect-ratio: 836 / 1075;
+    border: 0;
+}
+
+/* ---------- HW6: GitHub repos component ---------- */
+github-repos {
+    --repos-bg: var(--glass-bg);
+    --repos-text: var(--color-text);
+    --repos-muted: var(--color-muted);
+    --repos-border: var(--color-accent);
+
+    display: block;
+    padding: var(--space-lg);
+    border-radius: var(--radius);
+    background: var(--repos-bg, #1b1f27);
+    color: var(--repos-text, #f2f2f0);
+    border: 1px solid var(--repos-border, #eeaf9d);
+}
+
+github-repos .repo-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space);
+}
+
+github-repos h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+github-repos .repo-meta {
+    color: var(--repos-muted, #9aa0ab);
+    font-size: 0.9rem;
 }

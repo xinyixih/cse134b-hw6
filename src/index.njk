@@ -3,10 +3,7 @@ layout: layouts/base.njk
 title: "Xinyi Hu | Portfolio"
 description: "Portfolio of Xinyi, a Math-CS and Cognitive Science student working in UX research, XR and design."
 permalink: /
-scripts:
-  - /js/fun-facts.js
 ---
-<!-- Personal intro section-->
 <section aria-labelledby="intro-heading">
     <h1 id="intro-heading">Hi! I'm Xinyi</h1>
     <p>
@@ -19,7 +16,6 @@ scripts:
 </section>
 
 <hr>
-<!-- Featured project section -->
 <section aria-labelledby="featured-heading">
     <h2 id="featured-heading">Featured Projects</h2>
     <article>
@@ -28,7 +24,7 @@ scripts:
             <img src="/assets/images/immersive-touch-ph.jpg" alt="Immersive Touch wearable rehabilitation device">
         </picture>
 
-        <h3><a href="/projects/">Immersive Touch</a></h3>
+        <h3><a href="/projects/immersive-touch/">Immersive Touch</a></h3>
         <p>
             Immersive Touch is a <em>closed-loop</em> rehabilitation wearable device for <i>Complex Regional Pain Syndrome</i>.
             Soft pneumatic actuation delivers passive tactile input, bilateral sensors track pressure and temperature in real time,
@@ -39,25 +35,14 @@ scripts:
 </section>
 
 <hr>
-<!-- Connect: Resume & contact section -->
 <section aria-labelledby="connect-heading">
     <h2 id="connect-heading">Let's Connect!</h2>
     <p><a href="/assets/resume_ph.pdf">Click and download my Resume</a></p>
 
     <ul>
         <li><a href="https://github.com/xinyixih">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/your-profile">LinkedIn</a></li>
         <li><a href="mailto:xih049@ucsd.edu">Email</a></li>
         <li><a href="tel:+18582898402">Phone</a></li>
     </ul>
 </section>
 
-<hr>
-<!-- Fun-fact -->
-<section aria-labelledby="facts-heading">
-    <button type="button" id="compact-toggle" hidden>Compact view</button>
-    <fun-facts></fun-facts>
-    <noscript>
-        <p>Enable JavaScript to see my fun facts and load live random facts.</p>
-    </noscript>
-</section>

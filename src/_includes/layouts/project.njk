@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+---
+<p><a href="/projects/">&larr; All projects</a></p>
+
+<article aria-labelledby="project-title">
+    <h1 id="project-title">{{ title }}</h1>
+    <p>{{ summary }}</p>
+    <img src="{{ image }}" alt="{{ imageAlt }}" width="786" height="512">
+
+    <h2>About the project</h2>
+{{ content | safe }}
+
+    <h2>Details</h2>
+    <dl>
+        <dt>Role</dt>
+        <dd>{{ role }}</dd>
+        <dt>Tools and methods</dt>
+        <dd>{% for tool in tools %}<tech-tag>{{ tool }}</tech-tag> {% endfor %}</dd>
+    </dl>
+</article>
+
+<p><a href="/projects/">&larr; Back to all projects</a></p>

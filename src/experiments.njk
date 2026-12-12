@@ -1,10 +1,11 @@
 ---
 layout: layouts/base.njk
-title: "Experiments | Xinyi Hu"
+title: "Experiments"
 description: "Xinyi's HTML experiments: template, audio, video, canvas, source and MathML."
 permalink: /experiments/
+scripts:
+  - /js/fun-facts.js
 ---
-<!-- Page intro -->
 <section aria-labelledby="intro-heading">
     <h1 id="intro-heading">HTML Experiments</h1>
     <p>
@@ -14,7 +15,6 @@ permalink: /experiments/
 </section>
 
 <hr>
-<!-- Template: project card -->
 <section aria-labelledby="template-heading">
     <h2 id="template-heading">Template</h2>
     <p>
@@ -35,7 +35,6 @@ permalink: /experiments/
 </section>
 
 <hr>
-<!-- Audio: two formats via source -->
 <section aria-labelledby="audio-heading">
     <h2 id="audio-heading">Audio</h2>
     <p>A three-second test tone. Each <code>source</code> offers a different format, and the browser plays the first one it supports.</p>
@@ -47,7 +46,6 @@ permalink: /experiments/
 </section>
 
 <hr>
-<!-- Video: two formats via source -->
 <section aria-labelledby="video-heading">
     <h2 id="video-heading">Video</h2>
     <p>A short test pattern in WebM and MP4. Later, this is where a project demo, such as an Immersive Touch session, could go.</p>
@@ -59,7 +57,6 @@ permalink: /experiments/
 </section>
 
 <hr>
-<!-- Canvas: small allowed script -->
 <section aria-labelledby="canvas-heading">
     <h2 id="canvas-heading">Canvas</h2>
     <p>A tiny script draws an image placeholder, the same crossed box used in my wireframes.</p>
@@ -79,7 +76,6 @@ permalink: /experiments/
 </section>
 
 <hr>
-<!-- Extra credit: MathML -->
 <section aria-labelledby="math-heading">
     <h2 id="math-heading">Extra credit: MathML</h2>
     <p>Einstein's mass–energy equivalence:</p>
@@ -102,4 +98,14 @@ permalink: /experiments/
         most users could not see MathML for a long time, so developers used images or JavaScript libraries such as MathJax instead.
         Only once every major engine supported MathML Core could it be written directly in HTML with confidence.
     </p>
+</section>
+
+<hr>
+<section aria-labelledby="facts-heading">
+    <p>The HW5 Web Component: a few fun facts about me, plus a "Surprise me" button that loads a random fact from the Useless Facts API.</p>
+    <button type="button" id="compact-toggle" hidden>Compact view</button>
+    <fun-facts></fun-facts>
+    <noscript>
+        <p>Enable JavaScript to see my fun facts and load live random facts.</p>
+    </noscript>
 </section>
